@@ -57,10 +57,50 @@ export default function Home() {
           {loading ? "Analyzing..." : "Run Analysis"}
         </button>
 
-        {result && (
-          <pre className="mt-6 p-4 bg-white rounded-lg text-black overflow-auto whitespace-pre-wrap">
-            {result}
-          </pre>
+       {result && (
+          <div className="mt-8 grid gap-6">
+            <div className="bg-white p-6 rounded-xl shadow">
+              <h2 className="text-2xl font-semibold text-slate-800">
+                Score
+              </h2>
+              <p className="text-4xl font-bold text-blue-600 mt-2">
+                {result.score}/10
+              </p>
+            </div>
+
+            <div className="bg-white p-6 rounded-xl shadow">
+              <h2 className="text-2xl font-semibold text-slate-800 mb-4">
+                Strengths
+              </h2>
+              <ul className="list-disc pl-6 space-y-2 text-slate-700">
+                {result.strengths?.map((item, index) => (
+                  <li key={index}>{item}</li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="bg-white p-6 rounded-xl shadow">
+              <h2 className="text-2xl font-semibold text-slate-800 mb-4">
+                Weaknesses
+              </h2>
+              <ul className="list-disc pl-6 space-y-2 text-slate-700">
+                {result.weaknesses?.map((item, index) => (
+                  <li key={index}>{item}</li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="bg-white p-6 rounded-xl shadow">
+              <h2 className="text-2xl font-semibold text-slate-800 mb-4">
+                Follow-up Questions
+              </h2>
+              <ul className="list-disc pl-6 space-y-2 text-slate-700">
+                {result.questions?.map((item, index) => (
+                  <li key={index}>{item}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
         )}
       </div>
     </main>
